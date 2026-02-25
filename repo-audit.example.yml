@@ -1,0 +1,29 @@
+# Example configuration for repo-audit-zip
+profile: default   # default|strict (CLI flag overrides)
+
+discovery:
+  deep: false
+  ignore_dirs:
+    - .git
+    - .venv
+    - venv
+    - node_modules
+    - dist
+    - build
+    - __pycache__
+    - .pytest_cache
+
+scoring:
+  penalties:
+    HIGH: 15
+    MEDIUM: 8
+    LOW: 3
+
+thresholds:
+  large_file_mb: 25
+
+plugins:
+  enabled:
+    - base
+    - python
+    - node
